@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MoveX - منصة النقل الذكي" />
+  <title>MoveX | النقل الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="MoveX home"><span class="brand-mark">M<span>X</span></span><span><b>MoveX</b><small>Smart Mobility</small></span></a>
+      <div class="role-switch" aria-label="اختيار نوع الحساب">
+        <button class="role-btn active" data-role="passenger">راكب</button>
+        <button class="role-btn" data-role="driver">سائق</button>
+      </div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-page="home"><span>⌂</span> نظرة عامة</button>
+        <button class="nav-link passenger-only" data-page="find"><span>⌕</span> ابحث عن رحلة</button>
+        <button class="nav-link passenger-only" data-page="bookings"><span>▣</span> حجوزاتي</button>
+        <button class="nav-link driver-only hidden" data-page="manage"><span>⇄</span> إدارة الرحلات</button>
+        <button class="nav-link driver-only hidden" data-page="requests"><span>♧</span> طلبات الركاب</button>
+        <button class="nav-link" data-page="notifications"><span>♢</span> الإشعارات <i class="nav-count" id="navCount">2</i></button>
+        <button class="nav-link" data-page="safety"><span>!</span> الطوارئ والسلامة</button>
+        <button class="nav-link" data-page="insights"><span>▥</span> النقل الذكي</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><b>محتاج مساعدة؟</b><p>فريق MoveX معاك في كل رحلة.</p><button onclick="showToast('سيتم إضافة مركز المساعدة قريباً')">مركز المساعدة</button></div><div class="profile-mini"><div class="avatar">م</div><div><b id="profileName">محمد أحمد</b><small id="profileRole">راكب</small></div><button class="dots" aria-label="المزيد">•••</button></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb"><span>MoveX</span><b>/</b><strong id="pageTitle">نظرة عامة</strong></div>
+        <div class="top-actions"><button class="icon-btn" id="langBtn" title="Switch language">ع / EN</button><button class="icon-btn notification-btn" data-goto="notifications" title="الإشعارات">♢<i></i></button><div class="top-avatar">م</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><p class="eyebrow">الأحد، ٢٧ ديسمبر ٢٠٢٦</p><h1>أهلاً بيك في <span>MoveX</span> 👋</h1><p class="muted" id="welcomeText">خطوتك الجاية أسهل.. اختار وجهتك وسيب الباقي علينا.</p></div><div class="welcome-actions"><button class="btn btn-primary passenger-only" data-goto="find">＋ احجز رحلة</button><button class="btn btn-primary driver-only hidden" data-goto="manage">＋ أضف رحلة</button></div></div>
+        <div class="hero-card"><div class="hero-copy"><span class="hero-tag"><i></i> تنقّل أذكى، كل يوم</span><h2>مشوارك يبدأ<br>بخطوة ذكية.</h2><p>اعرف الطرق المتاحة، تابع مواعيد الوصول، واختار الرحلة الأنسب ليك.</p><button class="btn btn-light passenger-only" data-goto="find">اكتشف الرحلات <b>←</b></button><button class="btn btn-light driver-only hidden" data-goto="manage">إدارة رحلاتي <b>←</b></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="pin pin-a">⌖</div><div class="pin pin-b">⌖</div><div class="road"><span></span></div><div class="car">🚐</div><div class="map-label label-a">نقطة الانطلاق</div><div class="map-label label-b">وجهتك</div></div></div>
+        <div class="section-heading"><div><h2 id="statsHeading">ملخص رحلتك</h2><p>كل تفاصيل تنقلك في مكان واحد</p></div><span class="live-label"><i></i> تحديث مباشر تجريبي</span></div>
+        <div class="stats-grid" id="statsGrid">
+          <article class="stat-card"><div class="stat-icon blue">⌖</div><span>رحلات متاحة</span><strong id="statTrips">12</strong><small class="positive">+3 رحلات جديدة اليوم</small></article>
+          <article class="stat-card"><div class="stat-icon cyan">◷</div><span>متوسط الانتظار</span><strong>8 <em>دقائق</em></strong><small>حسب الرحلات المعروضة</small></article>
+          <article class="stat-card"><div class="stat-icon purple">▣</div><span>حجوزاتي النشطة</span><strong id="statBookings">1</strong><small>رحلة قادمة</small></article>
+          <article class="stat-card"><div class="stat-icon orange">♧</div><span>مستوى الإشغال</span><strong>72<em>%</em></strong><small>مؤشر توضيحي</small></article>
+        </div>
+        <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3 id="activityTitle">رحلات مقترحة ليك</h3><p>اختيارات مناسبة لوجهات شائعة</p></div><button class="text-btn" data-goto="find">عرض الكل ←</button></div><div class="trip-list" id="homeTrips"></div></section><section class="panel side-panel"><div class="panel-heading"><div><h3>حالة الخدمة</h3><p>نظرة سريعة على حركة النقل</p></div><span class="status-dot">●</span></div><div class="service-map"><div class="map-grid"></div><span class="map-road road-1"></span><span class="map-road road-2"></span><span class="map-point p1">●</span><span class="map-point p2">●</span><span class="map-point p3">●</span><span class="map-caption">خريطة توضيحية</span></div><div class="service-row"><span><i class="green-dot"></i> الطرق الرئيسية</span><b>حركة مستقرة</b></div><div class="service-row"><span><i class="yellow-dot"></i> مناطق مزدحمة</span><b>3 مناطق</b></div><div class="service-row"><span><i class="blue-dot"></i> رحلات متاحة</span><b>12 رحلة</b></div></section></div>
+      </section>
+
+      <section class="page" id="page-find"><div class="page-intro"><div><p class="eyebrow">خطط مشوارك</p><h1>تدور على رحلة؟</h1><p class="muted">حدد مكانك ووجهتك، وهنعرضلك الاختيارات المتاحة.</p></div></div><div class="search-panel"><div class="field"><label>من (نقطة الانطلاق)</label><input id="fromInput" placeholder="مثال: محطة القطار" /></div><button class="swap-btn" id="swapBtn" title="تبديل الاتجاه">⇄</button><div class="field"><label>إلى (الوجهة)</label><input id="toInput" placeholder="مثال: وسط البلد" /></div><div class="field date-field"><label>موعد الرحلة</label><input id="travelDate" type="date" /></div><button class="btn btn-primary search-btn" id="searchBtn">⌕ ابحث</button></div><div class="filter-row"><span>الرحلات المتاحة</span><div><button class="filter-chip active" data-filter="all">الكل</button><button class="filter-chip" data-filter="available">مقاعد متاحة</button><button class="filter-chip" data-filter="soon">الأقرب موعداً</button></div></div><div class="trip-cards" id="allTrips"></div></section>
+
+      <section class="page" id="page-bookings"><div class="page-intro"><div><p class="eyebrow">رحلاتك</p><h1>حجوزاتي</h1><p class="muted">تابع تفاصيل رحلاتك الحالية والسابقة.</p></div></div><div class="panel"><div class="empty-state" id="bookingList"></div></div></section>
+
+      <section class="page" id="page-manage"><div class="page-intro"><div><p class="eyebrow">مساحة السائق</p><h1>إدارة الرحلات</h1><p class="muted">أضف خط سيرك وحدد السعة المتاحة لمساعدة الركاب.</p></div><button class="btn btn-primary" id="addTripBtn">＋ رحلة جديدة</button></div><div class="driver-summary stats-grid"><article class="stat-card"><div class="stat-icon blue">⇄</div><span>رحلاتي المنشورة</span><strong id="driverTripsCount">2</strong><small>رحلات مسجلة</small></article><article class="stat-card"><div class="stat-icon cyan">♧</div><span>طلبات الحجز</span><strong>5</strong><small>تحتاج مراجعة</small></article><article class="stat-card"><div class="stat-icon purple">▣</div><span>المقاعد المتاحة</span><strong>8</strong><small>في الرحلات القادمة</small></article></div><div class="panel"><div class="panel-heading"><div><h3>رحلاتي الحالية</h3><p>إدارة تفاصيل الرحلات المنشورة</p></div></div><div id="driverTripList" class="trip-list"></div></div></section>
+
+      <section class="page" id="page-requests"><div class="page-intro"><div><p class="eyebrow">إدارة الركاب</p><h1>طلبات الركاب</h1><p class="muted">راجع الطلبات التجريبية وقم بتحديث حالتها.</p></div></div><div class="panel" id="requestsList"></div></section>
+
+      <section class="page" id="page-notifications"><div class="page-intro"><div><p class="eyebrow">ابقَ على اطلاع</p><h1>الإشعارات</h1><p class="muted">آخر التحديثات المتعلقة بالرحلات والخدمة.</p></div><button class="btn btn-outline" id="markReadBtn">تحديد الكل كمقروء</button></div><div class="panel notification-list" id="notificationList"></div></section>
+
+      <section class="page" id="page-safety"><div class="page-intro"><div><p class="eyebrow">سلامتك أولويتنا</p><h1>الطوارئ والسلامة</h1><p class="muted">استخدم الإبلاغ في حالة وجود موقف عاجل أثناء الرحلة.</p></div></div><div class="emergency-card"><div class="emergency-symbol">!</div><div><h2>هل تحتاج إلى مساعدة عاجلة؟</h2><p>لو في خطر حقيقي، اتصل بخدمات الطوارئ المحلية أولاً. يمكنك تسجيل بلاغ تجريبي من هنا.</p><button class="btn btn-danger" id="emergencyBtn">إرسال بلاغ طوارئ</button></div></div><div class="panel safety-tips"><h3>إرشادات السلامة</h3><div class="tip"><span>01</span><div><b>راجع بيانات الرحلة</b><p>تأكد من الوجهة وبيانات المركبة قبل بدء الرحلة.</p></div></div><div class="tip"><span>02</span><div><b>شارك تفاصيل مشوارك</b><p>أخبر شخصاً تثق به بوجهتك وموعد وصولك المتوقع.</p></div></div><div class="tip"><span>03</span><div><b>أبلغ عن أي تغيير</b><p>استخدم قنوات الدعم للإبلاغ عن أي موقف غير معتاد.</p></div></div></div></section>
+
+      <section class="page" id="page-insights"><div class="page-intro"><div><p class="eyebrow">رؤية MoveX</p><h1>نقل أذكى للجميع</h1><p class="muted">معلومات أوضح تساعد على تنظيم الرحلات وتوزيع الطلب.</p></div></div><div class="benefit-grid"><article class="benefit-card"><span>◷</span><h3>وقت انتظار أقل</h3><p>معلومات الرحلات تساعد الركاب على التخطيط بشكل أفضل.</p></article><article class="benefit-card"><span>⇄</span><h3>ازدحام أقل</h3><p>إظهار البدائل المتاحة يدعم توزيع الركاب بصورة متوازنة.</p></article><article class="benefit-card"><span>♢</span><h3>تواصل أفضل</h3><p>الإشعارات تبقي الركاب على علم بتغييرات الطريق.</p></article><article class="benefit-card"><span>▤</span><h3>خدمات منظمة</h3><p>مشاركة بيانات الخطوط والسعة تدعم شركات النقل.</p></article><article class="benefit-card"><span>✦</span><h3>تجربة أسهل</h3><p>منصة واحدة تجعل تخطيط الرحلة أكثر بساطة.</p></article><article class="benefit-card"><span>⌖</span><h3>حركة ذكية</h3><p>تنسيق أفضل يساهم في تحسين التنقل داخل المدن.</p></article></div><div class="panel audience-panel"><h3>مين يستفيد من MoveX؟</h3><div class="audience-grid"><div><b>الركاب</b><p>اختيار الرحلات ومتابعة الوصول.</p></div><div><b>السائقون</b><p>عرض الخطوط والمقاعد المتاحة.</p></div><div><b>شركات النقل</b><p>فهم الطلب ونشاط الخدمة.</p></div><div><b>محطات النقل</b><p>متابعة فترات الازدحام والبدائل.</p></div></div></div></section>
+      <footer class="footer">MoveX <span>•</span> Smart Mobility… A Smarter Tomorrow</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><p class="eyebrow">MoveX</p><h2 id="modalTitle">تفاصيل</h2></div><button class="close-modal" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="driver.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>
+=======
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-sm navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand text-primary" href="#">Hugo Bootstrap Theme</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsibleNavId">
+                <ul class="navbar-nav me-auto mt-2 mt-lg-0 ">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">Home
+                            <span class="visually-hidden">(current)</span></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">about
+                            <span class="visually-hidden">(current)</span></a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">Blog
+                            <span class="visually-hidden">(current)</span></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">contant
+                            <span class="visually-hidden">(current)</span></a>
+                    </li>
+
+                </ul>
+                <div class="collapse" id="navbarToggleExternalContent">
+                    <div class="bg-dark p-4 ">
+                        <h5 class="text-white h4">Collapsed content</h5>
+                        <span class="text-muted">Toggleable via the navbar brand.</span>
+                    </div>
+                </div>
+                <nav class="navbar navbar-dark">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </nav>
+    <div class="cont contianer text-center  text-white">
+        <div class="row">
+            <div class="col-12">
+                <h2>Hugo Bootstrap Theme</h2>
+            </div>
+            <div class="col-12">
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fuga, debitis.</p>
+                <button type="button" class="btn btn-primary">
+                    get started
+                </button>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </div>
+
+            <div class="row ">
+                <div class="col-3 mb-4 text-center">
+                    <div class="text-start">
+                        <div class="card-body text-center">
+                            <i class="fa-mosaic fa-solid fa-suitcase text-warning"></i>
+                            <h4 class="card-title">security aware</h4>
+                            <p class="card-text">Lorem ipsum dolor sit amet.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-3 mb-4 ">
+                    <div class=" text-start">
+                        <div class="card-body text-center">
+                            <i class="fa-solid fa-bolt text-warning"></i>
+
+                            <h4 class="card-title"> fast by defult</h4>
+                            <p class="card-text">Lorem ipsum dolor sit amet.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-3">
+                    <div class=" text-start">
+                        <div class="card-body text-center">
+                            <i class="fa-mosaic fa-solid fa-box-archive text-warning"></i>
+                            <h4 class="card-title">bootstrap</h4>
+                            <p class="card-text">Lorem ipsum dolor sit amet.
+
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="text-start">
+                        <div class="card-body text-center">
+                            <i class="fa-solid fa-file text-warning"></i>
+                            <h4 class="card-title">page layout</h4>
+                            <p class="card-text">Lorem ipsum dolor sit amet.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+                    <ol class="carousel-indicators">
+                        <li data-bs-target="#carouselId" data-bs-slide-to="0" class="active" aria-current="true"
+                            aria-label="First slide"></li>
+                        <li data-bs-target="#carouselId" data-bs-slide-to="1" aria-label="Second slide"></li>
+                    </ol>
+                    <div class="carousel-inner text-start">
+                        <div class="carousel-item active">
+                            <h1 class="bot text-start">Bootstrap</h1>
+                            <!-- <i class="fa-solid fa-gear "></i> -->
+                            <!-- <i class="fa-solid fa-globe"></i> -->
+                            <!-- <i class="fa-solid fa-heart"></i> -->
+                            <span class="hex hex-h">H</span>
+                            <span class="hex hex-u">U</span>
+                            <span class="hex hex-g">G</span>
+                            <span class="hex hex-o"><i class="fa-solid fa-heart"></i></span>
+
+
+
+                        </div>
+                        <div class="carousel-item">
+                            <h1 class="text-center">security&fast</h1>
+
+                        </div>
+                        
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselId"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselId"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+
+               
+            </div>
+
+ <footer> &copy;Magni illum alias veniam quidem sit </footer>
+<footer>
+</footer>
+
+
+
+
+
+
+
+        </div>
+    </div>
+
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+>>>>>>> 53abc388744c75e16171c055768bb33e56592c89
